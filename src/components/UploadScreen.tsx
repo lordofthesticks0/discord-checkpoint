@@ -163,10 +163,6 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
           <UploadIcon size={26} />
         </div>
 
-        <div className="dropzone-main-text">
-          {dragging ? 'Drop your Discord Data Package here' : 'Drop your compressed archive or extracted folder'}
-        </div>
-
         <div className="dropzone-actions" onClick={(e) => e.stopPropagation()}>
           <button
             type="button"
