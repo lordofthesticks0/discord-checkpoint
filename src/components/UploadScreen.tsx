@@ -36,17 +36,17 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
 
   const [dragging, setDragging] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
-  const [toggleNudge, setToggleNudge] = useState(false);
+  const [toggleOn, setToggleOn] = useState(true);
   const [quipIdx, setQuipIdx] = useState(-1);
 
   const handleFakeToggle = () => {
-    sound.playStep(true);
-    setToggleNudge(true);
+    sound.playStep(false);
+    setToggleOn(false);
     setQuipIdx((prev) => (prev + 1) % TOGGLE_QUIPS.length);
     if (snapTimerRef.current) window.clearTimeout(snapTimerRef.current);
     snapTimerRef.current = window.setTimeout(() => {
-      setToggleNudge(false);
-      sound.playStep(false);
+      setToggleOn(true);
+      sound.playStep(true);
     }, 420);
   };
 
@@ -119,11 +119,11 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
         <button
           type="button"
           role="switch"
-          aria-checked={toggleNudge}
+          aria-checked={toggleOn}
           aria-label="Use data to personalise my Discord experience"
-          className={`discord-toggle ${toggleNudge ? 'on' : ''}`}
+          className={`discord-toggle ${toggleOn ? 'on' : ''}`}
           onClick={handleFakeToggle}
-          title="Keep it off — they still logged it anyway"
+          title="Try turning it off — they still collect it anyway"
         >
           <span className="discord-toggle-knob" />
         </button>
