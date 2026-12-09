@@ -106,27 +106,38 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
       </div>
 
       <div className="discord-setting-hero">
-        <div className="discord-setting-copy">
+        <div className="discord-setting-row">
           <div className="discord-setting-title">Use data to personalise my Discord experience</div>
-          <div className="discord-setting-desc">
-            {quipIdx >= 0 ? (
-              <span className="discord-setting-quip">{TOGGLE_QUIPS[quipIdx]}</span>
-            ) : (
-              'Allows Discord to use information, such as who you talk to and what games you play, to personalise Discord for you.'
-            )}
-          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={toggleOn}
+            aria-label="Use data to personalise my Discord experience"
+            className={`discord-toggle ${toggleOn ? 'on' : ''}`}
+            onClick={handleFakeToggle}
+            title="Try turning it off — they still collect it anyway"
+          >
+            <span className="discord-toggle-knob" />
+          </button>
         </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={toggleOn}
-          aria-label="Use data to personalise my Discord experience"
-          className={`discord-toggle ${toggleOn ? 'on' : ''}`}
-          onClick={handleFakeToggle}
-          title="Try turning it off — they still collect it anyway"
-        >
-          <span className="discord-toggle-knob" />
-        </button>
+        <div className="discord-setting-desc">
+          {quipIdx >= 0 ? (
+            <span className="discord-setting-quip">{TOGGLE_QUIPS[quipIdx]}</span>
+          ) : (
+            <>
+              Allows Discord to use information, such as who you talk to and what games you play, to personalise
+              Discord for you.{' '}
+              <a
+                href="https://support.discord.com/hc/en-us/articles/21865322754327-Data-Used-to-Personalize-Discord"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="discord-learn-more"
+              >
+                Learn more
+              </a>
+            </>
+          )}
+        </div>
       </div>
 
       <div
