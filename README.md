@@ -1,30 +1,32 @@
 # Discord Checkpoint
 
-Turned off **"Use data to personalise my Discord experience"** and got locked out of Discord Checkpoint?
+An unofficial, client-side recap generator built from your Discord Data Package.
 
-**Discord still collects all of it anyway.** Every message, voice minute, server visit, game session, and emoji you used is already sitting inside your Discord Data Package.
+If you turned off **"Use data to personalise my Discord experience"**, Discord does not show you an official Checkpoint, even though the underlying activity (messages, voice minutes, server visits, games played, and emoji usage) is still included in your Discord Data Package.
 
-Drop your data package here to build your own Checkpoint — **100% locally in your browser**. Nothing is uploaded anywhere.
+Drop your data package into the app to generate your own recap **100% locally in your browser** — nothing is uploaded or sent to any server.
 
-## What's supported
+## Supported Inputs
 
-- `.zip`, `.tar.gz`, `.tgz`, `.tar`, `.7z`, `.rar`, `.tar.xz`, `.tar.bz2`, `.tar.zst`, extracted folders, or exported `checkpoint.json`
-- Multi-GB streaming Web Worker (handles huge `Activity/` logs without blowing up memory)
+- `.zip`, `.tar.gz`, `.tgz`, `.tar`, `.7z`, `.rar`, `.tar.xz`, `.tar.bz2`, `.tar.zst`, extracted package folders, or exported `checkpoint.json`
+- Streaming Web Worker processing for large `Activity/` logs
 - **Last 365 Days** and **All Time** timeframes
 
-## Run locally
+## Development
 
 ```bash
 bun install
 bun run dev
 ```
 
-Build static bundle (`dist/`):
+Build static output (`dist/`):
 
 ```bash
 bun run build
 ```
 
-## License
+## Disclaimer & License
 
-[MIT](./LICENSE)
+This project is an independent open-source tool and is **not affiliated with, endorsed by, or connected to Discord Inc.**
+
+Licensed under the [MIT License](./LICENSE).
