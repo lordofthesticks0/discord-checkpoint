@@ -1802,14 +1802,14 @@ body,
 /* ================= DISCORD SETTING TOGGLE HERO ================= */
 .discord-setting-hero {
   width: 100%;
-  background: linear-gradient(160deg, rgba(4, 28, 35, 0.88), rgba(2, 14, 18, 0.94));
-  border: 1px solid var(--cyan-border);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 4px 4px 0 rgba(61, 240, 255, 0.16);
-  border-radius: 0;
-  padding: 16px 20px;
+  background: #0a0b0d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(61, 240, 255, 0.14);
+  border-radius: 10px;
+  padding: 18px 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   text-align: left;
 }
 
@@ -1821,24 +1821,24 @@ body,
 }
 
 .discord-setting-title {
-  color: var(--white);
-  font-size: 16px;
+  color: #f2f3f5;
+  font-size: 16.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
 
 .discord-setting-desc {
-  color: var(--cyan-muted);
-  font-size: 13px;
+  color: #949ba4;
+  font-size: 13.5px;
   font-weight: 400;
   line-height: 1.45;
 }
 
 .discord-learn-more {
-  color: var(--cyan);
+  color: #00a8fc;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .discord-learn-more:hover {
