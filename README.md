@@ -1,3 +1,5 @@
+> Disclosure: Every line beside this one is AI generated. Including the code. This was made to spite Discord and spread awareness that yes, they DO collect your data still.
+
 # Discord Checkpoint
 
 An unofficial, client-side recap generator built from your Discord Data Package.

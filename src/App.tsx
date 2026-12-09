@@ -129,6 +129,7 @@ export function App() {
   const [isDemo, setIsDemo] = useState(false);
 
   const [slideIdx, setSlideIdx] = useState(0);
+  const [hasNavigated, setHasNavigated] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [selectedEmojiIdx, setSelectedEmojiIdx] = useState(0);
@@ -137,6 +138,8 @@ export function App() {
 
   const runningRef = useRef<RunningAnalysis | null>(null);
   const prevRevokeRef = useRef<(() => void) | null>(null);
+  const stageRef = useRef<HTMLElement | null>(null);
+  const swipeStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
 
   const data = checkpoint?.data ?? null;
   const slides = useMemo(() => (data ? buildSlides(data) : []), [data]);
@@ -166,6 +169,7 @@ export function App() {
     setCheckpoint(next);
     setIsDemo(demoFlag);
     setSlideIdx(0);
+    setHasNavigated(false);
     setSelectedEmojiIdx(0);
     setOverviewOpen(false);
     setErrorMessage(null);
@@ -282,6 +286,7 @@ export function App() {
       if (clamped !== slideIdx) {
         sound.playStep(clamped > slideIdx);
         setSlideIdx(clamped);
+        setHasNavigated(true);
       }
       setOverviewOpen(false);
     },
@@ -290,6 +295,44 @@ export function App() {
 
   const goNext = useCallback(() => goTo(slideIdx + 1), [goTo, slideIdx]);
   const goPrev = useCallback(() => goTo(slideIdx - 1), [goTo, slideIdx]);
+
+  // Reset vertical scroll position when changing views or slides
+  useEffect(() => {
+    if (stageRef.current) {
+      stageRef.current.scrollTop = 0;
+    }
+  }, [mode, slideIdx]);
+
+  // Touch swipe navigation on slides (avoids hijacking 3D cube drag or scrollable rows)
+  const handleStageTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    if (mode !== 'viewer' || overviewOpen || e.touches.length !== 1) {
+      swipeStartRef.current = null;
+      return;
+    }
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('.emoji-cube-host, .emoji-faves-row, input, textarea')) {
+      swipeStartRef.current = null;
+      return;
+    }
+    const t = e.touches[0];
+    swipeStartRef.current = { x: t.clientX, y: t.clientY, time: performance.now() };
+  };
+
+  const handleStageTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || mode !== 'viewer' || overviewOpen || e.changedTouches.length === 0) return;
+
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    const dt = performance.now() - start.time;
+
+    if (dt < 700 && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  };
 
   // Keyboard navigation when viewing slides
   useEffect(() => {
@@ -669,21 +712,21 @@ export function App() {
                 <span className="avatar-name-badge">{sk.display_name}</span>
               </div>
 
-              <div className="sidekick-stats">
-                <span className="sidekick-stat-item" title="1-on-1 DM messages sent">
-                  <ChatIcon size={20} />
-                  <span>{sk.dm_messages.toLocaleString('en-US')}</span>
-                </span>
-                <span className="sidekick-stat-item" title={secondLabel}>
-                  {sk.voice_minutes > 0 ? <MicIcon size={20} /> : <AtIcon size={20} />}
-                  <span>{secondStat.toLocaleString('en-US')}</span>
-                </span>
-              </div>
-
               <div className="avatar-node right">
                 <div className="avatar-offset-ring" />
                 <AvatarImg src={data.user.avatar_url} name={data.user.display_name} className="avatar-circle" />
               </div>
+            </div>
+
+            <div className="sidekick-stats">
+              <span className="sidekick-stat-item" title="1-on-1 DM messages sent">
+                <ChatIcon size={20} />
+                <span>{sk.dm_messages.toLocaleString('en-US')}</span>
+              </span>
+              <span className="sidekick-stat-item" title={secondLabel}>
+                {sk.voice_minutes > 0 ? <MicIcon size={20} /> : <AtIcon size={20} />}
+                <span>{secondStat.toLocaleString('en-US')}</span>
+              </span>
             </div>
 
             <div className="sidekick-composer">
@@ -897,6 +940,11 @@ export function App() {
                 </div>
               </div>
             </div>
+
+            <p className="summary-disclaimer">
+              Disclaimer: &ldquo;Top N%&rdquo; rankings are fabricated estimates &mdash; your Discord Data Package only
+              contains your own activity, not global Discord benchmarks.
+            </p>
           </section>
         );
       }
@@ -918,8 +966,14 @@ export function App() {
 
           <div className="top-actions">
             {mode === 'viewer' && isDemo && (
-              <button type="button" className="demo-pill-btn" onClick={handleReturnToUpload}>
-                <UploadIcon size={13} />
+              <button
+                type="button"
+                className="demo-pill-btn"
+                onClick={handleReturnToUpload}
+                title="Demo mode — Load your data"
+                aria-label="Demo mode — Load your data"
+              >
+                <UploadIcon size={15} />
                 <span>DEMO MODE &middot; LOAD YOUR DATA</span>
               </button>
             )}
@@ -967,7 +1021,15 @@ export function App() {
           </div>
         </header>
 
-        <main className="slide-stage">
+        <main
+          ref={stageRef}
+          className="slide-stage"
+          onTouchStart={handleStageTouchStart}
+          onTouchEnd={handleStageTouchEnd}
+          onTouchCancel={() => {
+            swipeStartRef.current = null;
+          }}
+        >
           {mode === 'upload' && (
             <UploadScreen
               timeframe={timeframe}
@@ -990,6 +1052,14 @@ export function App() {
 
         {mode === 'viewer' ? (
           <footer className="bottom-bar">
+            {!hasNavigated && (
+              <div className="swipe-hint" aria-hidden="true">
+                <ArrowLeftIcon size={12} />
+                <span>SWIPE LEFT OR RIGHT</span>
+                <ArrowRightIcon size={12} />
+              </div>
+            )}
+
             <button
               type="button"
               className="nav-arrow-btn prev"

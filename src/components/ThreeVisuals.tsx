@@ -21,7 +21,7 @@ export const MessageSculpture3D: React.FC = () => {
     camera.position.set(0, 0.12, 8.4);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(width, height);
+    renderer.setSize(width, height, false);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     host.appendChild(renderer.domElement);
@@ -192,10 +192,10 @@ export const EmojiCube3D: React.FC<EmojiCube3DProps> = ({ emojiUrl, fallbackChar
     const size = 360;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(0, 0, 5.55);
+    camera.position.set(0, 0, 5.95);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(size, size);
+    renderer.setSize(size, size, false);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     host.appendChild(renderer.domElement);
@@ -252,6 +252,7 @@ export const EmojiCube3D: React.FC<EmojiCube3DProps> = ({ emojiUrl, fallbackChar
 
     const dom = renderer.domElement;
     dom.style.cursor = 'grab';
+    dom.style.touchAction = 'none';
     dom.addEventListener('pointerdown', onDown);
     dom.addEventListener('pointermove', onMove);
     dom.addEventListener('pointerup', onUp);
