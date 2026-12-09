@@ -28,6 +28,7 @@ import {
   FriendWaveIcon,
   GamepadIcon,
   GiftIcon,
+  GitHubIcon,
   GridIcon,
   GroupChatIcon,
   MicIcon,
@@ -942,6 +943,16 @@ export function App() {
             >
               {soundOn ? <VolumeOnIcon size={16} /> : <VolumeOffIcon size={16} />}
             </button>
+            <a
+              href="https://github.com/lordofthesticks0/discord-checkpoint"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="icon-square-btn"
+              title="View repository on GitHub"
+              aria-label="View repository on GitHub"
+            >
+              <GitHubIcon size={16} />
+            </a>
             {mode === 'viewer' && (
               <button
                 type="button"
