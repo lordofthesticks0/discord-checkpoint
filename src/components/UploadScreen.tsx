@@ -96,6 +96,15 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
 
   return (
     <section className="slide-frame upload-screen" key="upload">
+      <div className="upload-header">
+        <h1 className="display-wide upload-title">CHECKPOINT</h1>
+        <p className="upload-subtitle">
+          Toggled this off and got locked out of Checkpoint — even though Discord{' '}
+          <span className="upload-accent">collected all your data anyway</span>? Drop your data package and build it
+          yourself.
+        </p>
+      </div>
+
       <div className="discord-setting-hero">
         <div className="discord-setting-copy">
           <div className="discord-setting-title">Use data to personalise my Discord experience</div>
@@ -118,15 +127,6 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
         >
           <span className="discord-toggle-knob" />
         </button>
-      </div>
-
-      <div className="upload-header">
-        <h1 className="display-wide upload-title">CHECKPOINT</h1>
-        <p className="upload-subtitle">
-          Toggled that off and got locked out of Checkpoint — even though Discord{' '}
-          <span className="upload-accent">collected all your data anyway</span>? Drop your data package and build it
-          yourself.
-        </p>
       </div>
 
       <div
