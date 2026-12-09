@@ -20,6 +20,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!assets/|libarchive/).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|libarchive/|og-image\\.png).*)", "destination": "/index.html" }
   ]
 }

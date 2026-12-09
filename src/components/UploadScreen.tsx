@@ -99,7 +99,14 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
       <div className="upload-header">
         <h1 className="display-wide upload-title">CHECKPOINT</h1>
         <p className="upload-subtitle">
-          Toggled this off and got locked out of Checkpoint — even though Discord{' '}
+          Toggled this off and got locked out of Checkpoint{''}
+          <span className="emdash-easter-egg" tabIndex={0}>
+            <span className="emdash-char">—</span>
+            <span className="emdash-tooltip" role="tooltip">
+              This em dash is... AI GENERATED!!!! This project was slopped out on a quick whim because I had too much Antigravity limits after the reset for the week &lt;3
+            </span>
+          </span>{''}
+          even though Discord{' '}
           <span className="upload-accent">collected all your data anyway</span>? Drop your data package and build it
           yourself.
         </p>
