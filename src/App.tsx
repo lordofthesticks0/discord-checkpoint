@@ -1020,11 +1020,7 @@ export function App() {
             </button>
           </footer>
         ) : (
-          <footer className="bottom-bar upload-footer-bar">
-            <span className="upload-footer-note">
-              Client-side only &middot; No servers, cookies, or tracking &middot; Open source
-            </span>
-          </footer>
+          <footer className="bottom-bar upload-footer-bar" aria-hidden="true" />
         )}
       </div>
 

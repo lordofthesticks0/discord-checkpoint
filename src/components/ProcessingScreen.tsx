@@ -1,6 +1,6 @@
 import React from 'react';
 import type { LiveProgress } from '../engine/discordAnalyzer';
-import { ChatIcon, MicIcon, ShieldLockIcon, SmileyIcon, SparkIcon } from './Icons';
+import { ChatIcon, MicIcon, SmileyIcon, SparkIcon } from './Icons';
 
 interface ProcessingScreenProps {
   sourceName: string;
@@ -89,10 +89,7 @@ export const ProcessingScreen: React.FC<ProcessingScreenProps> = ({
         </div>
 
         <div className="processing-footer">
-          <div className="privacy-badge">
-            <ShieldLockIcon size={14} />
-            <span>PROCESSING LOCALLY IN WEB WORKER</span>
-          </div>
+          <span />
           <button type="button" className="ghost-btn" onClick={onCancel}>
             CANCEL
           </button>

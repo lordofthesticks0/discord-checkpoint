@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
 import type { TimeframeMode } from '../engine/discordAnalyzer';
 import { extractDroppedItems } from '../engine/runAnalysis';
-import { FolderIcon, ShieldLockIcon, SparkIcon, UploadIcon } from './Icons';
+import { FolderIcon, SparkIcon, UploadIcon } from './Icons';
+import { sound } from '../utils/sound';
 
 interface UploadScreenProps {
   timeframe: TimeframeMode;
@@ -15,6 +16,12 @@ interface UploadScreenProps {
 const ACCEPT_ATTR =
   '.zip,.tar.gz,.tgz,.tar,.gz,.7z,.rar,.tar.xz,.txz,.tar.bz2,.tbz2,.tar.zst,.tzst,.xz,.bz2,.zst,.json';
 
+const TOGGLE_QUIPS = [
+  'They still collected it anyway.',
+  'Too late — already sitting in your data package.',
+  'Spoiler: off didn’t actually stop them.',
+];
+
 export const UploadScreen: React.FC<UploadScreenProps> = ({
   timeframe,
   onTimeframeChange,
@@ -25,8 +32,23 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const folderInputRef = useRef<HTMLInputElement | null>(null);
+  const snapTimerRef = useRef<number | null>(null);
+
   const [dragging, setDragging] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [toggleNudge, setToggleNudge] = useState(false);
+  const [quipIdx, setQuipIdx] = useState(-1);
+
+  const handleFakeToggle = () => {
+    sound.playStep(true);
+    setToggleNudge(true);
+    setQuipIdx((prev) => (prev + 1) % TOGGLE_QUIPS.length);
+    if (snapTimerRef.current) window.clearTimeout(snapTimerRef.current);
+    snapTimerRef.current = window.setTimeout(() => {
+      setToggleNudge(false);
+      sound.playStep(false);
+    }, 420);
+  };
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -74,15 +96,36 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
 
   return (
     <section className="slide-frame upload-screen" key="upload">
-      <div className="upload-header">
-        <div className="eyebrow">
-          <SparkIcon size={15} />
-          <span>LOCAL CHECKPOINT ANALYZER</span>
+      <div className="discord-setting-hero">
+        <div className="discord-setting-copy">
+          <div className="discord-setting-title">Use data to personalise my Discord experience</div>
+          <div className="discord-setting-desc">
+            {quipIdx >= 0 ? (
+              <span className="discord-setting-quip">{TOGGLE_QUIPS[quipIdx]}</span>
+            ) : (
+              'Allows Discord to use information, such as who you talk to and what games you play, to personalise Discord for you.'
+            )}
+          </div>
         </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={toggleNudge}
+          aria-label="Use data to personalise my Discord experience"
+          className={`discord-toggle ${toggleNudge ? 'on' : ''}`}
+          onClick={handleFakeToggle}
+          title="Keep it off — they still logged it anyway"
+        >
+          <span className="discord-toggle-knob" />
+        </button>
+      </div>
+
+      <div className="upload-header">
         <h1 className="display-wide upload-title">CHECKPOINT</h1>
         <p className="upload-subtitle">
-          Drop your Discord Data Package to generate your interactive recap — streamed and analyzed{' '}
-          <span className="upload-accent">100% locally on your device</span>.
+          Toggled that off and got locked out of Checkpoint — even though Discord{' '}
+          <span className="upload-accent">collected all your data anyway</span>? Drop your data package and build it
+          yourself.
         </p>
       </div>
 
@@ -113,20 +156,15 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
         />
 
         <span className="corner-tag dropzone-tag">
-          {dragging ? 'RELEASE TO ANALYZE' : 'DROP ARCHIVE OR FOLDER'}
+          {dragging ? 'RELEASE TO ANALYZE' : 'DROP PACKAGE HERE'}
         </span>
 
         <div className="dropzone-icon">
-          <UploadIcon size={28} />
+          <UploadIcon size={26} />
         </div>
 
         <div className="dropzone-main-text">
-          {dragging ? 'Drop your Discord Data Package here' : 'Drag & drop any compressed package here'}
-        </div>
-
-        <div className="dropzone-formats">
-          .ZIP &middot; .TAR.GZ &middot; .TGZ &middot; .TAR &middot; .7Z &middot; .RAR &middot; .TAR.XZ &middot;
-          .TAR.BZ2 &middot; .TAR.ZST &middot; FOLDER &middot; .JSON
+          {dragging ? 'Drop your Discord Data Package here' : 'Drop your compressed archive or extracted folder'}
         </div>
 
         <div className="dropzone-actions" onClick={(e) => e.stopPropagation()}>
@@ -173,11 +211,6 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
           </button>
         </div>
 
-        <div className="privacy-badge">
-          <ShieldLockIcon size={14} />
-          <span>ZERO UPLOADS &middot; MULTI-GB STREAMING</span>
-        </div>
-
         <button
           type="button"
           className="guide-toggle-btn"
@@ -206,16 +239,13 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
           <div className="guide-step">
             <span className="guide-num">02</span>
             <span>
-              Keep <strong>Account, Messages, Servers, and Activity</strong> checked (Activity unlocks Voice Minutes,
-              Games Played, and Server Visit Days).
+              Keep <strong>Account, Messages, Servers, and Activity</strong> checked so Voice Minutes, Games Played,
+              and Server Days are included.
             </span>
           </div>
           <div className="guide-step">
             <span className="guide-num">03</span>
-            <span>
-              Download the archive link Discord emails you and drop it here — decompression and analysis happen entirely
-              inside a local Web Worker.
-            </span>
+            <span>Download the package Discord emails you and drop it right here.</span>
           </div>
         </div>
       )}
